@@ -1,4 +1,4 @@
-<h1 align="center">Advanced AI Fake Job Detector 🕵️‍♂️💼</h1>
+<h1 align="center">Advanced AI Fake Job Detector </h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Model-Random%20Forest-10b981?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Random Forest" />
@@ -14,7 +14,7 @@ An enterprise-grade hybrid scoring engine designed to detect fraudulent job post
 
 ---
 
-## 🚀 Features
+##  Features
 
 - **Hybrid Scoring Engine**: Overrides ML confidence when critical scam patterns (like upfront fees or WhatsApp-only communication) are detected.
 - **Explainable AI (XAI)**: Connects to a local Ollama instance to generate human-readable explanations of exactly *why* a job is flagged as real or fake.
@@ -22,18 +22,20 @@ An enterprise-grade hybrid scoring engine designed to detect fraudulent job post
 - **Resume Matcher**: Instantly calculates a TF-IDF Cosine Similarity score between your resume and a job description.
 - **Analytics Dashboard**: Visualizes the dataset (Real vs Fake, Risk Levels) using Chart.js.
 
-## 🎥 Demo Video
+##  Demo Video
 
-> **[Insert your demo video link or GIF here]**
 
-## 💻 Tech Stack
+"C:\Users\smipp\Videos\Screen Recordings\Screen Recording 2026-06-04 115557.mp4"
+
+
+##  Tech Stack
 
 - **Backend**: Python, FastAPI, SQLAlchemy (SQLite)
 - **Frontend**: HTML5, CSS3 (Glassmorphism UI), Vanilla JavaScript, Chart.js
 - **Machine Learning**: `scikit-learn` (Random Forest, TfidfVectorizer)
 - **LLM/Generative AI**: `Ollama` (local llama3 model execution)
 
-## 🛠️ How to Run Locally
+##  How to Run Locally
 
 1. **Clone the repository:**
    ```bash
@@ -62,7 +64,7 @@ An enterprise-grade hybrid scoring engine designed to detect fraudulent job post
 5. **Open the Web UI:**
    Visit `http://localhost:8000` in your browser.
 
-## 🧠 Hybrid Scoring Engine Logic
+##  Hybrid Scoring Engine Logic
 
 The engine generates a **Final Risk Score (0-100)** based on a combination of:
 * **ML Confidence** (Trained on 17k job postings)
@@ -72,5 +74,5 @@ The engine generates a **Final Risk Score (0-100)** based on a combination of:
 
 Jobs scoring above 60 are automatically classified as `FAKE`.
 
-## 📄 License
+##  License
 This project is open-source and available under the MIT License.

@@ -25,7 +25,12 @@ An enterprise-grade hybrid scoring engine designed to detect fraudulent job post
 ##  Demo Video
 
 
-"C:\Users\smipp\Videos\Screen Recordings\Screen Recording 2026-06-04 115557.mp4"
+
+https://github.com/user-attachments/assets/786441c6-2de1-4ea2-8ae0-7f55fda80ca2
+
+
+
+
 
 
 ##  Tech Stack

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced AI Fake Job Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Fake Job <span>Detector</span> PRO</h1>
+            <p>Enterprise-grade AI verification, explanation, and analytics.</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-target="analyzer-tab">Analyzer</button>
+            <button class="tab-btn" data-target="resume-tab">Resume Match</button>
+            <button class="tab-btn" data-target="dashboard-tab">Dashboard</button>
+        </div>
+
+        <main>
+            <!-- ANALYZER TAB -->
+            <div id="analyzer-tab" class="tab-content active">
+                <div class="glass-panel">
+                    <div class="controls-row">
+                        <div class="control-group">
+                            <label>AI Explainer Model:</label>
+                            <select id="model-select"><option value="llama3:8b">llama3:8b</option></select>
+                        </div>
+                        <div class="control-group">
+                            <label>Company Website URL:</label>
+                            <input type="text" id="company-website" placeholder="e.g. www.google.com">
+                        </div>
+                        <div class="control-group">
+                            <label>Contact Email:</label>
+                            <input type="email" id="company-email" placeholder="e.g. hr@google.com">
+                        </div>
+                    </div>
+                    
+                    <textarea id="job-input" placeholder="Paste the job posting description here..."></textarea>
+                    
+                    <button id="analyze-btn">
+                        <span class="btn-text">Analyze Job Posting</span>
+                        <span class="loader hidden"></span>
+                    </button>
+                </div>
+
+                <div id="results-panel" class="glass-panel hidden">
+                    <div class="result-header">
+                        <div class="result-title">
+                            <div id="prediction-badge" class="badge">FAKE</div>
+                            <div class="risk-level">Risk Level: <span id="risk-score">High</span></div>
+                        </div>
+                        <div class="confidence">Final Risk Score: <span id="final-risk-score">90</span>/100</div>
+                    </div>
+                    
+                    <div class="metrics-grid" style="grid-template-columns: repeat(5, 1fr);">
+                        <div class="metric-card">
+                            <h4>ML Confidence</h4>
+                            <div id="ml-confidence" class="metric-val">98.5%</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Grammar Score</h4>
+                            <div id="grammar-score" class="metric-val">100/100</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Domain Verified</h4>
+                            <div id="domain-verified" class="metric-val">-</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Email Match</h4>
+                            <div id="email-verified" class="metric-val">-</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Scam Patterns</h4>
+                            <div id="scam-patterns" class="metric-val">0 Found</div>
+                        </div>
+                    </div>
+
+                    <div class="red-flags-box" id="red-flags-container" style="display:none; background:rgba(239, 68, 68, 0.2); padding:1.5rem; border-radius:8px; margin-top:1.5rem; border-left:4px solid var(--fake-color);">
+                        <h4 style="color:var(--text-main); margin-bottom: 0.5rem; font-size:1.1rem;">Detailed Red Flags Detected:</h4>
+                        <ul id="red-flags-list" style="margin-left: 20px; color: #fca5a5;"></ul>
+                    </div>
+
+                    <div class="explanation-box" style="margin-top:1.5rem;">
+                        <h3>Ollama AI Analysis:</h3>
+                        <div id="explanation-text">Loading explanation...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUME MATCH TAB -->
+            <div id="resume-tab" class="tab-content hidden">
+                <div class="glass-panel">
+                    <h3>Resume Match Score</h3>
+                    <p>Paste the job description and your resume text to see how well you match.</p>
+                    <div class="split-pane">
+                        <textarea id="resume-job-input" placeholder="Job Description"></textarea>
+                        <textarea id="resume-text-input" placeholder="Your Resume Text"></textarea>
+                    </div>
+                    <button id="match-btn">Calculate Match Score</button>
+                    
+                    <div id="match-result" class="hidden">
+                        <h4>Similarity Score: <span id="match-score-val">0</span>%</h4>
+                        <div class="progress-bar-bg"><div id="progress-bar-fill" class="progress-bar-fill"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD TAB -->
+            <div id="dashboard-tab" class="tab-content hidden">
+                <div class="glass-panel dashboard-panel">
+                    <div class="dash-stats">
+                        <div class="dash-stat"><h3>Total Analyzed</h3><p id="dash-total">0</p></div>
+                        <div class="dash-stat"><h3>Fake Jobs</h3><p id="dash-fake" style="color:var(--fake-color)">0</p></div>
+                        <div class="dash-stat"><h3>Real Jobs</h3><p id="dash-real" style="color:var(--real-color)">0</p></div>
+                    </div>
+                    <div class="charts">
+                        <div class="chart-container">
+                            <canvas id="realFakeChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            Powered by FastAPI, Random Forest, SQLite, and local Ollama.
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
